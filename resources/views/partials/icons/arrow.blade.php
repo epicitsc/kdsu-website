@@ -1,0 +1,1 @@
+<svg class="icon-arrow" width="{{ $s ?? 18 }}" height="{{ $s ?? 18 }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ ($s ?? 18) > 20 ? '1.5' : '1.6' }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
