@@ -22,7 +22,7 @@ return [
     'finalize' => true,
     'ignoreNonStrings' => false,
     'cachePath' => storage_path('app/purifier'),
-    'cacheFileMode' => 0755,
+    'cacheFileMode' => 0775, // group-writable: CLI (deploy user) and web server share this cache
     'settings' => [
         'kdsu' => [
             'HTML.Doctype' => 'HTML 4.01 Transitional',
