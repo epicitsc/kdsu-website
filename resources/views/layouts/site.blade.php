@@ -22,8 +22,11 @@
   <meta property="og:title" content="{{ $pageTitle }}">
   @if ($description)<meta property="og:description" content="{{ $description }}">@endif
   <link rel="icon" href="{{ asset('images/emblem.png') }}">
-  <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/fonts.css') }}?v={{ filemtime(public_path('css/fonts.css')) }}">
   <link rel="stylesheet" href="{{ asset('css/styles.css') }}?v={{ filemtime(public_path('css/styles.css')) }}">
+  @if ($typographyCss = \App\Support\Typography::stylesheetUrl())
+  <link rel="stylesheet" href="{{ $typographyCss }}">
+  @endif
   <script src="{{ asset('js/site.js') }}?v={{ filemtime(public_path('js/site.js')) }}" defer></script>
   @if ($turnstile)
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

@@ -144,6 +144,17 @@ abstract class Block
                     ])
                     ->default('normal')
                     ->native(false),
+                Select::make('text_size')
+                    ->label('Text size in this block')
+                    ->helperText('Site-wide fonts and sizes: Administration → Text & fonts.')
+                    ->options([
+                        'normal' => 'Normal',
+                        's' => 'Smaller',
+                        'l' => 'Larger',
+                        'xl' => 'Much larger',
+                    ])
+                    ->default('normal')
+                    ->native(false),
             ]);
     }
 

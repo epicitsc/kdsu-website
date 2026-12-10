@@ -81,6 +81,7 @@ class BlockRegistry
 
             $bg = in_array($data['background'] ?? 'default', ['light', 'soft', 'sand', 'deep'], true) ? $data['background'] : 'default';
             $spacing = in_array($data['spacing'] ?? 'normal', ['compact', 'spacious'], true) ? $data['spacing'] : 'normal';
+            $textSize = in_array($data['text_size'] ?? 'normal', ['s', 'l', 'xl'], true) ? $data['text_size'] : null;
             $anchor = isset($data['anchor']) && preg_match(LinkResolver::ANCHOR_PATTERN, (string) $data['anchor'])
                 ? (string) $data['anchor'] : null;
 
@@ -89,6 +90,7 @@ class BlockRegistry
                 'blk-'.str_replace('_', '-', $type),
                 'bg-'.$bg,
                 'sp-'.$spacing,
+                $textSize ? 'ts-'.$textSize : null,
                 in_array($type, self::DESIGN_BLOCKS, true) ? null : 'generic',
                 ($data['hide_on_mobile'] ?? false) ? 'hide-sm' : null,
             ]));
